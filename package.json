@@ -1,0 +1,57 @@
+{
+  "name": "medya-indirici",
+  "version": "1.0.0",
+  "description": "YouTube, Spotify, Instagram, TikTok, X ve SoundCloud için masaüstü medya indirici",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.medyaindirici.app",
+    "productName": "Medya Indirici",
+    "afterPack": "scripts/afterPack.js",
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "Medya Indirici.exe",
+      "requestExecutionLevel": "user"
+    },
+    "nsis": {
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    }
+  },
+  "keywords": [
+    "youtube",
+    "spotify",
+    "downloader",
+    "mp3",
+    "mp4",
+    "electron"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "spotify-url-info": "^3.2.11"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "rcedit": "^5.0.2"
+  }
+}
